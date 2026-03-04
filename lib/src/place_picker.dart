@@ -63,7 +63,7 @@ class AppleMapsPlacePicker extends StatefulWidget {
           'Either use the customMarker or config\'s center marker, not both.',
         ),
         assert(
-          (config?.addressViewConfig ?? true) == false ||
+          (config?.addressViewConfig ?? false) == false ||
               customBottomAddressViewBuilder == null,
           'Either use customBottomAddressViewBuilder or config\'s address view, not both.',
         );
@@ -178,7 +178,7 @@ class _PlacePickerState extends State<AppleMapsPlacePicker> {
               );
             },
           ),
-        if (widget.customMarker != null)
+        if (widget.customBottomAddressViewBuilder != null)
           ValueListenableBuilder<bool>(
             valueListenable: _isSearchPresented,
             builder: (context, isSearchPresented, child) {
